@@ -7,8 +7,8 @@ This project demonstrates dynamic API integration, modern UI design, and interac
 
 ## 🚀 Live Demo
 
-🔗 **Live Site:** _Add your deployed link here_
-🔗 **Repository:** _Add your GitHub repo link here_
+🔗 **Live Site:** _https://infapk02.github.io/PH_TUBE/_
+🔗 **Repository:** _https://github.com/infapk02/PH_TUBE_
 
 ---
 
@@ -135,7 +135,7 @@ YouTube-Lite/
 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/youtube-lite.git
+git clone https://github.com/infapk02/PH_TUBE.git
 ```
 
 2. Navigate to the project folder
@@ -180,8 +180,8 @@ This project helped strengthen skills in:
 **Infa Pramanik**
 Frontend Developer
 
-- 💼 LinkedIn: _Add your LinkedIn link_
-- 🐙 GitHub: _Add your GitHub profile_
+- 💼 LinkedIn: _https://www.linkedin.com/in/infapramanik/_
+- 🐙 GitHub: _https://github.com/infapk02_
 
 ---
 
