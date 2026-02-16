@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Youtube Lite</title>
+
+    <!-- daisy ui cdn -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <!-- tailwind css -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- font awesome cdn -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+      html,
+      body {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- loader -->
+  <div id="loader" class="hidden fixed inset-0 justify-center items-center bg-white z-50">
+    <span class="loading loading-spinner loading-lg text-red-500"></span>
+  </div>
+
+    <!-- header -->
+    <header class="w-full h-20 bg-white">
+      <nav
+        class="w-11/12 mx-auto h-full border-b-2 border-gray-300 flex justify-between items-center gap-3 sm:gap-0"
+      >
+        <!-- logo -->
+        <img
+          src="./img/Logo.png"
+          alt="nav-logo"
+          class="w-[140px] cursor-pointer"
+        />
+        <!-- search -->
+        <input
+          type="text"
+          name="search"
+          id="search"
+          class="py-1.5 px-2 border-2 w-96 border-gray-500 rounded-md focus:outline-none"
+          placeholder="Search"
+        />
+        <!-- sort button -->
+        <button
+          class="px-4 py-2 hidden md:block bg-red-500 capitalize text-white text-lg rounded-md"
+        >
+          sort by view
+        </button>
+      </nav>
+    </header>
+    <!-- category buttons -->
+    <section id="categoriesContainer" class="py-4 flex justify-center gap-4">
+      <button
+        onclick="
+          getVideos();
+          setActiveButton('all');
+        "
+        id="all"
+        class="category-btn px-3 py-1.5 bg-red-500 text-white capitalize rounded-md cursor-pointer"
+      >
+        all
+      </button>
+    </section>
+
+    <!-- video cards -->
+    <section
+      id="videoCardContainer"
+      class="py-3 w-11/12 mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+    ></section>
+
+    <!-- modal -->
+    <dialog id="videoDetailsModal" class="modal">
+      <div class="modal-box p-4">
+        <form method="dialog">
+          <button
+            class="btn btn-sm btn-circle btn-ghost absolute right-1 top-1"
+          >
+            ✕
+          </button>
+        </form>
+        <div id="videoDetailsContainer" class="w-full h-fit p-4">
+          <div class="w-full" id="${videoDetails.video.video_id}">
+            <!-- image -->
+            <div class="w-full">
+              <img
+                class="w-full h-56 rounded-lg object-cover"
+                src="https://images.unsplash.com/photo-1761839257946-4616bcfafec7?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="thumbnail-image"
+              />
+            </div>
+            <!-- title -->
+              <h3 class="leading-tight text-base font-medium mt-2">
+                Lorem ipsum dolor sit.
+              </h3>
+            <!-- text -->
+            <div class=" mt-3 w-full">
+              <!-- profile & -->
+              <div class="w-full flex gap-2">
+                <!-- profile -->
+                <div class="w-10 h-10 rounded-full shrink-0">
+                  <img
+                    class="w-full h-full object-cover rounded-full"
+                    src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="profile-image"
+                  />
+                </div>
+                <div>
+                  <!-- author & views -->
+                  <div>
+                    <!-- author  -->
+                    <div class="flex items-center gap-0.5">
+                      <p class="text-sm text-gray-400">Author name</p>
+                      <i
+                        class="${video.authors[0].verified ? "fa-solid fa-certificate text-blue-400 text-xs mt-1" : ""}"
+                      ></i>
+                    </div>
+                    <!-- views -->
+                    <div>
+                      <p class="text-gray-400 text-sm">91k views</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="text-gray-500 mt-3">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Earum libero, facere itaque eos aspernatur possimus mollitia reprehenderit a accusamus eaque iure aperiam architecto laboriosam temporibus laudantium! Laboriosam, unde consequatur, fugiat aliquam repellat asperiores natus facere culpa harum vero distinctio sint voluptatem, rerum iste eligendi magni reprehenderit. In consectetur omnis eaque.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- script file -->
+    <script src="./script.js"></script>
+  </body>
+</html>
